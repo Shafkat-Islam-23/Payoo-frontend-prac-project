@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <!-- tailwind cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- daisy ui cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="bg-gray-800 py-5">
+    <section class="max-w-xl mx-auto bg-gray-100 px-4 pt-10">
+      <nav class="flex justify-between">
+        <img src="assets/Group.png" alt="" />
+        <div>
+          <h1 id="my-balance" class="font-bold text-2xl">45000</h1>
+          <p>Available balance</p>
+        </div>
+        <button class="border p-2">Log Out</button>
+      </nav>
+      <!-- text section -->
+      <div class="my-10">
+        <h2>🔥 Welcome to Payooo!</h2>
+        <p>
+          Enjoy easy and convenient financial services with us. Cashout charge
+          is low and
+        </p>
+      </div>
+      <!-- card section -->
+      <div class="grid grid-cols-3 gap-2">
+        <div id="add-money" class="p-4 border-2 rounded-xl">
+          <img class="mx-auto" src="assets/wallet1.png" alt="" />
+          <p class="text-center">Add money</p>
+        </div>
+        <div id="remove-money" class="p-4 border-2 rounded-xl">
+          <img class="mx-auto" src="assets/money1.png" alt="" />
+          <p class="text-center">Cash out</p>
+        </div>
+        <div class="p-4 border-2 rounded-xl">
+          <img class="mx-auto" src="assets/transaction1.png" alt="" />
+          <p class="text-center">Transfer money</p>
+        </div>
+        <div class="p-4 border-2 rounded-xl">
+          <img class="mx-auto" src="assets/bonus1.png" alt="" />
+          <p class="text-center">Get bonus</p>
+        </div>
+        <div class="p-4 border-2 rounded-xl">
+          <img class="mx-auto" src="assets/purse1.png" alt="" />
+          <p class="text-center">Pay Bill</p>
+        </div>
+        <div class="p-4 border-2 rounded-xl">
+          <img class="mx-auto" src="assets/transaction1.png" alt="" />
+          <p class="text-center">Transaction</p>
+        </div>
+      </div>
+      <!--Add money form -->
+      <div id="cash-in" class="mt-10">
+        <h1>Add money</h1>
+        <form
+          class="fieldset flex flex-col items-center bg-base-200 border-base-300 rounded-box w-full border p-4 space-y-4"
+        >
+          <div class="w-full mx-auto">
+            <select class="select w-full rounded-xl">
+              <!-- <option disabled selected>Pick a browser</option> -->
+              <option>Bkash</option>
+              <option>Nogod</option>
+              <option>UCB</option>
+            </select>
+          </div>
+
+          <div class="input-div">
+            <label class="label">Bank Account Number</label>
+            <br />
+            <input
+              type="text"
+              class="inputs"
+              placeholder="Account Number"
+              value="1234"
+            />
+          </div>
+
+          <div class="input-div">
+            <label class="label">Amount to Add</label>
+            <br />
+            <input
+              type="numer"
+              class="inputs"
+              placeholder="Amount"
+              id="add-amount"
+            />
+          </div>
+          <div class="input-div">
+            <label class="label">Pin Number</label>
+            <br />
+            <input type="number" class="inputs" placeholder="Pin" id="my-pin" />
+          </div>
+
+          <button id="add-money-btn" class="btn btn-neutral mt-4 bg-blue-600">
+            Add Money
+          </button>
+        </form>
+      </div>
+      <!-- Cash out form  -->
+      <div id="cash-out" class="mt-10">
+        <h1>Cash out</h1>
+        <form
+          class="fieldset flex flex-col items-center bg-base-200 border-base-300 rounded-box w-full border p-4 space-y-4"
+        >
+          <div class="input-div">
+            <label class="label">Bank Account Number</label>
+            <br />
+            <input type="text" class="inputs" placeholder="Account Number" />
+          </div>
+
+          <div class="input-div">
+            <label class="label">cash out amount</label>
+            <br />
+            <input
+              type="numer"
+              class="inputs"
+              placeholder="Amount"
+              id="remove-amount"
+            />
+          </div>
+          <div class="input-div">
+            <label class="label">Pin Number</label>
+            <br />
+            <input
+              type="number"
+              class="inputs"
+              placeholder="Pin"
+              id="my-pin-out"
+            />
+          </div>
+
+          <button id="cash-out-btn" class="btn btn-neutral mt-4 bg-blue-600">
+            Cash out
+          </button>
+        </form>
+      </div>
+    </section>
+    <script src="script/add_money.js"></script>
+    <script src="script/toggle.js"></script>
+    <script src="script/cashout.js"></script>
+  </body>
+</html>

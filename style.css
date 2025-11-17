@@ -1,0 +1,25 @@
+.input {
+  width: 90%;
+  border-radius: 30px;
+  margin: 0px auto;
+}
+
+.btn {
+  width: 90%;
+  margin: 0px auto;
+  border-radius: 30px;
+}
+
+/* add money form */
+
+.input-div {
+  width: 100%;
+}
+
+.inputs {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  background: white;
+  border-radius: 12px;
+}

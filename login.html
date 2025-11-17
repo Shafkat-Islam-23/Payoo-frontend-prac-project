@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- tailwind cdn -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- daisy ui cdn -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Document</title>
+  </head>
+  <body class="bg-gray-800">
+    <div class="relative max-w-xl bg-gray-300 mx-auto h-lvh">
+      <div class="flex flex-col items-center pt-20">
+        <img class="w-4/5 h-[180px]" src="assets/bg.png" alt="" />
+        <img class="absolute top-30" src="assets/Group.png" alt="" />
+      </div>
+      <!-- login form  -->
+      <form class="bg-base-200 rounded-box w-4/5 p-4 mx-auto py-10 space-y-5">
+        <div>
+          <label class="label">Modile Number </label>
+          <br />
+          <input
+            value="12345678"
+            type="email"
+            class="input"
+            placeholder="Enter your number"
+          />
+        </div>
+
+        <div>
+          <label class="label">4 digit pin</label>
+          <br />
+          <input
+            id="pin-input"
+            type="text"
+            class="input"
+            placeholder="Enter your 4 digit pin"
+          />
+        </div>
+
+        <button id="btn-1" class="btn bg-blue-600 font-bold text-white">
+          Login
+        </button>
+      </form>
+    </div>
+
+    <script src="script/function.js"></script>
+  </body>
+</html>
