@@ -55,7 +55,7 @@
           <img class="mx-auto" src="assets/purse1.png" alt="" />
           <p class="text-center">Pay Bill</p>
         </div>
-        <div class="p-4 border-2 rounded-xl">
+        <div id="transaction" class="p-4 border-2 rounded-xl">
           <img class="mx-auto" src="assets/transaction1.png" alt="" />
           <p class="text-center">Transaction</p>
         </div>
@@ -79,6 +79,7 @@
             <label class="label">Bank Account Number</label>
             <br />
             <input
+              id="account-no"
               type="text"
               class="inputs"
               placeholder="Account Number"
@@ -116,7 +117,12 @@
           <div class="input-div">
             <label class="label">Bank Account Number</label>
             <br />
-            <input type="text" class="inputs" placeholder="Account Number" />
+            <input
+              id="acc-num"
+              type="text"
+              class="inputs"
+              placeholder="Account Number"
+            />
           </div>
 
           <div class="input-div">
@@ -145,9 +151,19 @@
           </button>
         </form>
       </div>
+      <!-- transection history  -->
+      <div id="transaction-history">
+        <h1 class="font-bold text-2xl text-center">Transaction History</h1>
+        <div
+          class="text-center font-bold text-red-500 pb-20"
+          id="transaction-container"
+        ></div>
+      </div>
     </section>
     <script src="script/add_money.js"></script>
     <script src="script/toggle.js"></script>
     <script src="script/cashout.js"></script>
+    <script src="utlities/utilities.js"></script>
+    <script src="script/transaction-history.js"></script>
   </body>
 </html>

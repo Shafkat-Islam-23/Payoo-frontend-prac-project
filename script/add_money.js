@@ -3,30 +3,38 @@ document
   .addEventListener("click", function (event) {
     event.preventDefault();
 
-    // fetching the amount i want to add
-    let addAmount = document.getElementById("add-amount").value;
-    // converting the amount to int
-    addAmount = parseInt(addAmount);
+    const data = convertedAmountPin("add-amount", "my-pin");
+    /// here data[0] is the converted amount and data[1] is the converted pin
 
-    const pin = document.getElementById("my-pin").value;
+    const accountNo = document.getElementById("account-no").value;
 
-    const convertedPin = parseInt(pin);
+    console.log(accountNo);
 
-    if (addAmount && convertedPin) {
-      if (convertedPin === 1234) {
-        // fetching my current balance
+    if (data[0] && data[1] && accountNo.length === 1) {
+      if (data[1] === 1234) {
+        //  fetching my current balance
         let currentBalace = document.getElementById("my-balance").innerHTML;
-
         currentBalace = parseInt(currentBalace);
 
-        // updating the balance
-        currentBalace += addAmount;
+        if (data[0] <= 0) {
+          alert("invalid amount");
+          return;
+        }
 
+        // updating the balance
+        currentBalace += data[0];
         document.getElementById("my-balance").innerHTML = currentBalace;
+
+        // adding transaction to transaction history
+        const p = document.createElement("p");
+        p.innerHTML = `
+        Added ${data[0]}tk from ${accountNo}  account 
+        `;
+        document.getElementById("transaction-container").appendChild(p);
       } else {
         alert("invalid Pin");
       }
     } else {
-      alert("enter data");
+      alert("Invalid credentail");
     }
   });

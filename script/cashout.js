@@ -3,23 +3,37 @@ document
   .addEventListener("click", function (event) {
     event.preventDefault();
     console.log("hello");
-    const pin = document.getElementById("my-pin-out").value;
-    const convertedPin = parseInt(pin);
-    console.log(convertedPin);
+    const pin = convertedInput("my-pin-out");
+    //console.log(convertedPin);
+
+    const accountNo = document.getElementById("acc-num").value;
 
     // checking password
-    if (convertedPin === 1234) {
-      const cashOut = document.getElementById("remove-amount").value;
-      const convertedCashOut = parseInt(cashOut);
+    if (pin === 1234 && accountNo.length === 11) {
+      const cashOut = convertedInput("remove-amount");
       const amount = document.getElementById("my-balance").innerHTML;
       const convertedAmount = parseInt(amount);
       //   checking if sufficient balance if available
-      if (convertedAmount >= convertedCashOut) {
-        const newBalance = convertedAmount - convertedCashOut;
+      if (cashOut <= 0) {
+        alert("invalid amount");
+        return;
+      }
+
+      if (convertedAmount >= cashOut) {
+        const newBalance = convertedAmount - cashOut;
         document.getElementById("my-balance").innerHTML = newBalance;
         console.log(convertedAmount);
+
+        // adding transaction to the transaction history
+        const p = document.createElement("p");
+
+        p.innerHTML = `
+        
+        Removing  ${amount}tk from ${accountNo}  account 
+        `;
+        document.getElementById("transaction-container").appendChild(p);
       } else {
         alert("Insufficient amount");
       }
-    } else alert("Invalid Pin");
+    } else alert("Invalid credentials");
   });
